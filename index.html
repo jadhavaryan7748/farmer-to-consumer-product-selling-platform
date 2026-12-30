@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARM2HOME | Fresh From Farmers</title>
+
+<style>
+:root {
+  --green: #237747;
+  --dark: #173b29;
+  --light: #f5f8f2;
+  --orange: #f0a33b;
+  --text: #26352b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0000000c;
+}
+.topbar {
+  max-width: 1250px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--green);
+  white-space: nowrap;
+}
+.logo span { color: var(--orange); }
+nav { display: flex; gap: 23px; align-items: center; }
+nav a {
+  text-decoration: none;
+  color: #38483d;
+  font-size: 14px;
+  font-weight: 600;
+}
+nav a:hover { color: var(--green); }
+.header-actions { display: flex; gap: 10px; }
+.btn {
+  border: none;
+  background: var(--green);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.btn:hover { background: var(--dark); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--green); }
+.outline {
+  color: var(--green);
+  background: white;
+  border: 1px solid var(--green);
+}
+.cart-btn { position: relative; }
+#cartCount {
+  background: var(--orange);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 7px;
+  font-size: 11px;
+  position: absolute;
+  top: -9px;
+  right: -8px;
+}
+.hero {
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,rgba(10,35,19,.88),rgba(10,35,19,.25)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85') center/cover;
+  color: white;
+}
+.hero-content {
+  max-width: 1250px;
+  width: 100%;
+  margin: auto;
+  padding: 65px 25px;
+}
+.tag {
+  background: #ffffff20;
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(37px,5vw,62px);
+  max-width: 650px;
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+.hero h1 span { color: #f5bd66; }
+.hero p {
+  max-width: 530px;
+  line-height: 1.7;
+  color: #e5eee7;
+  margin-bottom: 26px;
+}
+.hero .btn { padding: 14px 23px; }
+.stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 35px;
+}
+.stats strong { display: block; font-size: 22px; }
+.stats small { color: #e2e9e3; }
+.section {
+  max-width: 1250px;
+  margin: auto;
+  padding: 65px 22px;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 27px;
+}
+.section-heading h2 { font-size: 29px; color: var(--dark); }
+.section-heading p { color: #758078; margin-top: 8px; font-size: 14px; }
+.categories {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 17px;
+}
+.category {
+  background: var(--light);
+  border: 1px solid #edf1e9;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+.category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #00000010;
+}
+.category img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+.category h3 { font-size: 15px; padding: 14px 5px; }
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.toolbar input, .toolbar select {
+  padding: 12px 14px;
+  border: 1px solid #dce4dc;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+}
+.toolbar input { flex: 1; min-width: 200px; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 22px;
+}
+.product {
+  border: 1px solid #e8eee8;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  transition: .2s;
+}
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px #00000010;
+}
+.product-image { position: relative; }
+.product-image img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+.fresh {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e8f5e9;
+  color: var(--green);
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.product-info { padding: 16px; }
+.product-info h3 { font-size: 17px; margin-bottom: 8px; }
+.farmer {
+  font-size: 12px;
+  color: #78847b;
+  margin-bottom: 12px;
+}
+.price {
+  font-size: 19px;
+  color: var(--green);
+  font-weight: bold;
+}
+.price small { font-size: 12px; color: #7d877e; font-weight: normal; }
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+  gap: 8px;
+}
+.add-btn {
+  background: var(--green);
+  border: 0;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.add-btn:hover { background: var(--dark); }
+.empty {
+  grid-column: 1/-1;
+  padding: 40px;
+  text-align: center;
+  color: #777;
+}
+.banner {
+  background: var(--dark);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 45px;
+  border-radius: 15px;
+  gap: 25px;
+}
+.banner h2 { font-size: 30px; margin-bottom: 12px; }
+.banner p { color: #d7e5d9; line-height: 1.6; }
+.banner img {
+  width: 35%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.farmers {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+.farmer-card {
+  border: 1px solid #e6ece6;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.farmer-card img {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.farmer-card h3 { font-size: 16px; margin-bottom: 7px; }
+.farmer-card p { font-size: 12px; color: #78847b; line-height: 1.6; }
+footer {
+  background: #132f20;
+  color: white;
+  padding: 45px 22px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+footer p { color: #c5d3c8; font-size: 13px; margin-top: 12px; }
+footer a { color: #d8e6da; text-decoration: none; display: block; margin-top: 10px; font-size: 13px; }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 30;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+.modal.show { display: flex; }
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 470px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.close { border: 0; background: none; font-size: 24px; }
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+.cart-item button { border: none; background: none; color: #bd3d3d; }
+.total {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; margin-bottom: 7px; font-size: 13px; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce4dc;
+  border-radius: 6px;
+}
+.full { width: 100%; }
+.notice { color: #657568; font-size: 12px; line-height: 1.6; margin-top: 12px; }
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #dce4dc;
+  background: var(--light);
+  color: var(--text);
+  border-radius: 6px;
+  font-weight: 600;
+}
+.auth-tab.active {
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green);
+}
+.form-message {
+  display: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.form-message.error {
+  display: block;
+  background: #fdecec;
+  color: #9e2a2a;
+  border: 1px solid #f4c7c7;
+}
+.form-message.success {
+  display: block;
+  background: #e8f5e9;
+  color: var(--green);
+  border: 1px solid #b9dfc0;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--dark);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 8px;
+  z-index: 50;
+  display: none;
+}
+@media(max-width:900px) {
+  nav { display: none; }
+  .products { grid-template-columns: repeat(2,1fr); }
+  .categories { grid-template-columns: repeat(3,1fr); }
+  .farmers { grid-template-columns: 1fr; }
+}
+@media(max-width:550px) {
+  .topbar { padding: 13px; flex-wrap: wrap; }
+  .header-actions { margin-left: auto; }
+  .hero { min-height: 420px; }
+  .stats { gap: 18px; }
+  .products { gap: 12px; }
+  .product-image img { height: 140px; }
+  .product-info { padding: 11px; }
+  .categories { gap: 9px; }
+  .category img { height: 85px; }
+  .banner { padding: 25px; flex-direction: column; align-items: flex-start; }
+  .banner img { width: 100%; }
+  .section { padding: 42px 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo">FARM<span>2</span>HOME 🌱</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#farmers">Our Farmers</a>
+      <a href="#about">About Us</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn outline cart-btn" onclick="openCart()">
+        🛒 Cart <span id="cartCount">0</span>
+      </button>
+      <button class="btn" onclick="openModal('loginModal')" id="authBtn">Login</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">🌿 FARM FRESH • NATURAL • DIRECT</div>
+    <h1>Fresh From Our Farms, <span>Directly To You.</span></h1>
+    <p>
+      Buy fresh fruits, vegetables and grains directly from local farmers.
+      Enjoy farm-fresh quality while helping farmers earn better prices.
+    </p>
+    <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      Explore Products →
+    </button>
+    <div class="stats">
+      <div><strong>100%</strong><small>Farm Direct</small></div>
+      <div><strong>Fresh</strong><small>Quality Products</small></div>
+      <div><strong>Fair</strong><small>Farmer Pricing</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <div>
+      <h2>Shop By Category</h2>
+      <p>Explore fresh produce from our farming community.</p>
+    </div>
+  </div>
+  <div class="categories">
+    <div class="category" onclick="filterCategory('Vegetables')">
+      <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500" alt="Vegetables">
+      <h3>Vegetables</h3>
+    </div>
+    <div class="category" onclick="filterCategory('Fruits')">
+      <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=500" alt="Fruits">
+      <h3>Fruits</h3>
+    </div>
+    <div class="category" onclick="filterCategory('Grains')">
+      <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500" alt="Grains">
+      <h3>Grains</h3>
+    </div>
+    <div class="category" onclick="filterCategory('Pulses')">
+      <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500" alt="Pulses">
+      <h3>Pulses</h3>
+    </div>
+    <div class="category" onclick="filterCategory('Dairy')">
+      <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500" alt="Dairy">
+      <h3>Dairy</h3>
+    </div>
+    <div class="category" onclick="filterCategory('All')">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500" alt="All products">
+      <h3>All Products</h3>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products" style="background:#f9fbf7;max-width:none">
+  <div style="max-width:1250px;margin:auto">
+    <div class="section-heading">
+      <div>
+        <h2>Fresh Products</h2>
+        <p>Handpicked produce available directly from farmers.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="🔍 Search products or farmers..." oninput="renderProducts()">
+      <select id="categoryFilter" onchange="renderProducts()">
+        <option value="All">All Categories</option>
+        <option>Vegetables</option>
+        <option>Fruits</option>
+        <option>Grains</option>
+        <option>Pulses</option>
+        <option>Dairy</option>
+      </select>
+      <select id="sort" onchange="renderProducts()">
+        <option value="default">Sort by: Recommended</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+    <div class="products" id="productList"></div>
+  </div>
+</section>
+
+<section class="section" id="farmers">
+  <div class="section-heading">
+    <div>
+      <h2>Meet Our Farmers</h2>
+      <p>Real farming communities are at the heart of FARM2HOME.</p>
+    </div>
+  </div>
+  <div class="farmers">
+    <div class="farmer-card">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200" alt="Farmer">
+      <div><h3>Ramesh Patil</h3><p>📍 Pandharpur, Maharashtra<br>Speciality: Vegetables & Onion</p></div>
+    </div>
+    <div class="farmer-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200" alt="Farmer">
+      <div><h3>Suresh Jadhav</h3><p>📍 Solapur, Maharashtra<br>Speciality: Wheat & Grains</p></div>
+    </div>
+    <div class="farmer-card">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" alt="Farmer">
+      <div><h3>Ganesh Shinde</h3><p>📍 Sangli, Maharashtra<br>Speciality: Fruits & Pulses</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="banner">
+    <div>
+      <h2>Are You a Farmer?</h2>
+      <p>Sell your farm products directly to customers.<br>
+      Get better opportunities and grow your business with us.</p>
+      <br>
+      <button class="btn" onclick="openModal('farmerModal')">Register as a Farmer →</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=700" alt="Farmer in field">
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="color:white">FARM<span>2</span>HOME 🌱</div>
+      <p>Connecting farmers and consumers.<br>Freshness you can trust.</p>
+    </div>
+    <div>
+      <strong>Quick Links</strong>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#farmers">Our Farmers</a>
+    </div>
+    <div>
+      <strong>Contact</strong>
+      <p>📍 Maharashtra, India</p>
+      <p>✉ support@farm2home.example</p>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:35px">© 2026 FARM2HOME. College Project Demonstration.</p>
+</footer>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Your Shopping Cart 🛒</h2>
+      <button class="close" onclick="closeModal('cartModal')">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="total" id="cartTotal">Total: ₹0</div>
+    <button class="btn full" onclick="checkout()">Proceed to Checkout</button>
+    <p class="notice">Orders are saved to MongoDB Atlas.</p>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="authModalTitle">Welcome Back</h2>
+      <button class="close" type="button" onclick="closeModal('loginModal')">×</button>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Login</button>
+      <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Sign Up</button>
+    </div>
+    <div id="authMessage" class="form-message" role="alert"></div>
+    <form id="authForm" novalidate>
+      <div class="form-group" id="registerNameGroup" style="display:none">
+        <label for="registerName">Full Name</label>
+        <input id="registerName" autocomplete="name" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label for="loginUser">Email or Mobile Number</label>
+        <input id="loginUser" autocomplete="username" placeholder="Enter email or mobile number" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password (min 6 chars)" required>
+      </div>
+      <div class="form-group">
+        <label for="loginRole">Role</label>
+        <select id="loginRole">
+          <option>Consumer</option>
+          <option>Farmer</option>
+        </select>
+      </div>
+      <button class="btn full" id="authSubmitBtn" type="submit">Login</button>
+    </form>
+    <p class="notice" style="text-align:center">
+      <a href="#" id="authToggleLink" onclick="toggleAuthMode(event)" style="color:var(--green);font-weight:600">New user? Create an account</a>
+    </p>
+  </div>
+</div>
+
+<!-- FARMER REGISTRATION MODAL -->
+<div class="modal" id="farmerModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Farmer Registration 🌾</h2>
+      <button class="close" onclick="closeModal('farmerModal')">×</button>
+    </div>
+    <form id="farmerForm">
+      <div class="form-group"><label>Farmer Name</label><input required name="name" placeholder="Your full name"></div>
+      <div class="form-group"><label>Mobile Number</label><input required name="phone" type="tel" placeholder="Mobile number"></div>
+      <div class="form-group"><label>Email</label><input required name="email" type="email" placeholder="Email address"></div>
+      <div class="form-group"><label>Village / City</label><input required name="location" placeholder="Your village or city"></div>
+      <div class="form-group"><label>Main Products</label><input required name="products" placeholder="e.g. Onion, Wheat, Tomato"></div>
+      <button class="btn full" type="submit">Submit Registration</button>
+    </form>
+    <p class="notice">Submitted registrations are saved to MongoDB Atlas for verification.</p>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>Delivery Details</h2>
+      <button class="close" onclick="closeModal('checkoutModal')">×</button>
+    </div>
+    <form id="checkoutForm">
+      <div class="form-group"><label>Full Name</label><input name="name" required></div>
+      <div class="form-group"><label>Mobile Number</label><input name="phone" type="tel" required></div>
+      <div class="form-group"><label>Delivery Address</label><input name="address" required></div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select name="payment">
+          <option>Cash on Delivery</option>
+          <option>Online Payment (Demo)</option>
+        </select>
+      </div>
+      <button class="btn full" type="submit">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE =
+  window.location.protocol === "file:" || (isLocalHost && window.location.port !== "5000")
+    ? "http://localhost:5000"
+    : "";
+let authMode = "login";
+let currentProducts = [];
+let cartState = { items: [], totalItems: 0, totalAmount: 0 };
+
+function getSessionId() {
+  let id = localStorage.getItem("f2h_session_id");
+  if (!id) {
+    id = "sess_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem("f2h_session_id", id);
+  }
+  return id;
+}
+
+function getToken() {
+  return localStorage.getItem("f2h_token");
+}
+
+function getCurrentUser() {
+  try {
+    return JSON.parse(localStorage.getItem("f2h_user") || "null");
+  } catch {
+    return null;
+  }
+}
+
+function updateAuthButton() {
+  const btn = document.getElementById("authBtn");
+  const user = getCurrentUser();
+  if (user) {
+    btn.textContent = "Logout (" + user.name.split(" ")[0] + ")";
+    btn.onclick = () => {
+      localStorage.removeItem("f2h_token");
+      localStorage.removeItem("f2h_user");
+      updateAuthButton();
+      loadCart();
+      showToast("Logged out successfully.");
+    };
+  } else {
+    btn.textContent = "Login";
+    btn.onclick = () => openModal("loginModal");
+  }
+}
+
+async function apiFetch(path, options = {}) {
+  const headers = Object.assign(
+    { "Content-Type": "application/json", "x-session-id": getSessionId() },
+    options.headers || {}
+  );
+  const token = getToken();
+  if (token) headers.Authorization = "Bearer " + token;
+
+  let res;
+  try {
+    res = await fetch(API_BASE + path, { ...options, headers });
+  } catch {
+    throw new Error("Cannot connect to backend server (" + (API_BASE || window.location.origin) + "). Make sure 'npm start' is running.");
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || "Request failed (" + res.status + ")");
+  }
+  return data;
+}
+
+function escapeHtml(text) {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function loadFarmers() {
+  try {
+    const farmers = await apiFetch("/api/farmers");
+    if (!farmers.length) return;
+    document.querySelector(".farmers").innerHTML = farmers.map(f => `
+      <div class="farmer-card">
+        <img src="${escapeHtml(f.avatar || "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200")}" alt="${escapeHtml(f.name)}">
+        <div>
+          <h3>${escapeHtml(f.name)}</h3>
+          <p>📍 ${escapeHtml(f.location)}, ${escapeHtml(f.state || "Maharashtra")}<br>Speciality: ${escapeHtml(f.specialitySummary || (f.specialities || []).join(", "))}</p>
+        </div>
+      </div>
+    `).join("");
+  } catch (err) {
+    console.warn("Could not load farmers from API:", err.message);
+  }
+}
+
+async function renderProducts() {
+  const search = document.getElementById("search").value.trim();
+  const category = document.getElementById("categoryFilter").value;
+  const sort = document.getElementById("sort").value;
+  const productList = document.getElementById("productList");
+
+  try {
+    const params = new URLSearchParams({ search, category, sort });
+    currentProducts = await apiFetch("/api/products?" + params.toString());
+
+    productList.innerHTML = currentProducts.length
+      ? currentProducts.map(p => `
+        <article class="product">
+          <div class="product-image">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
+            <span class="fresh">${escapeHtml(p.badge || "FARM FRESH")}</span>
+          </div>
+          <div class="product-info">
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="farmer">👨‍🌾 ${escapeHtml(p.farmerName)} · ${escapeHtml(p.location)}</div>
+            <div class="price">₹${p.price} <small>/ ${escapeHtml(p.unit)}</small></div>
+            <div class="product-bottom">
+              <span style="font-size:11px;color:#78847b">${escapeHtml(p.categoryName)}</span>
+              <button class="add-btn" onclick="addToCart('${p._id}')">+ Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      `).join("")
+      : '<div class="empty">No matching products found. Try another search or run the seed script.</div>';
+  } catch (err) {
+    productList.innerHTML = '<div class="empty">Unable to load products from the backend server (' + escapeHtml(err.message) + '). Make sure the server is running.</div>';
+  }
+}
+
+function filterCategory(category) {
+  document.getElementById("categoryFilter").value = category;
+  renderProducts();
+  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+}
+
+async function loadCart() {
+  try {
+    cartState = await apiFetch("/api/cart");
+    document.getElementById("cartCount").textContent = cartState.totalItems || 0;
+  } catch (err) {
+    console.warn("Could not load cart:", err.message);
+  }
+}
+
+async function addToCart(productId) {
+  try {
+    cartState = await apiFetch("/api/cart/items", {
+      method: "POST",
+      body: JSON.stringify({ productId, quantity: 1 }),
+    });
+    document.getElementById("cartCount").textContent = cartState.totalItems || 0;
+    showToast("Product added to your cart!");
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+function renderCartModal() {
+  const container = document.getElementById("cartItems");
+  if (!cartState.items || cartState.items.length === 0) {
+    container.innerHTML = "<p>Your cart is empty. Start shopping!</p>";
+  } else {
+    container.innerHTML = cartState.items.map(item => `
+      <div class="cart-item">
+        <div><strong>${escapeHtml(item.name)}</strong><br><small>₹${item.price} × ${item.quantity}</small></div>
+        <div>
+          <strong>₹${item.lineTotal}</strong>
+          <button onclick="changeQty('${item.productId}', -1)"> − </button>
+          <button onclick="changeQty('${item.productId}', 1)"> + </button>
+          <button onclick="removeItem('${item.productId}')">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  document.getElementById("cartTotal").textContent = "Total: ₹" + (cartState.totalAmount || 0);
+  document.querySelector("#cartModal .full").disabled = !cartState.items || cartState.items.length === 0;
+}
+
+async function openCart() {
+  await loadCart();
+  renderCartModal();
+  openModal("cartModal");
+}
+
+async function changeQty(productId, delta) {
+  try {
+    cartState = await apiFetch("/api/cart/items/" + productId, {
+      method: "PATCH",
+      body: JSON.stringify({ delta }),
+    });
+    document.getElementById("cartCount").textContent = cartState.totalItems || 0;
+    renderCartModal();
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+async function removeItem(productId) {
+  try {
+    cartState = await apiFetch("/api/cart/items/" + productId, { method: "DELETE" });
+    document.getElementById("cartCount").textContent = cartState.totalItems || 0;
+    renderCartModal();
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+function checkout() {
+  if (!cartState.items || cartState.items.length === 0) return;
+  closeModal("cartModal");
+  openModal("checkoutModal");
+}
+
+function openModal(id) {
+  if (id === "loginModal") {
+    showAuthMessage("", "");
+  }
+  document.getElementById(id).classList.add("show");
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function showAuthMessage(message, type) {
+  const box = document.getElementById("authMessage");
+  if (!box) return;
+  box.textContent = message;
+  box.className = type ? "form-message " + type : "form-message";
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  setTimeout(() => toast.style.display = "none", 3000);
+}
+
+function setAuthMode(mode) {
+  authMode = mode === "register" ? "register" : "login";
+  const isReg = authMode === "register";
+  document.getElementById("authModalTitle").textContent = isReg ? "Create Account" : "Welcome Back";
+  document.getElementById("registerNameGroup").style.display = isReg ? "block" : "none";
+  document.getElementById("authSubmitBtn").textContent = isReg ? "Create Account" : "Login";
+  document.getElementById("tabLogin").classList.toggle("active", !isReg);
+  document.getElementById("tabRegister").classList.toggle("active", isReg);
+  document.getElementById("loginPassword").autocomplete = isReg ? "new-password" : "current-password";
+  document.getElementById("authToggleLink").textContent = isReg
+    ? "Already have an account? Login"
+    : "New user? Create an account";
+  showAuthMessage("", "");
+}
+
+function toggleAuthMode(e) {
+  e.preventDefault();
+  setAuthMode(authMode === "login" ? "register" : "login");
+}
+
+async function submitAuth(e) {
+  if (e) e.preventDefault();
+  const identifier = document.getElementById("loginUser").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const role = document.getElementById("loginRole").value;
+  const name = document.getElementById("registerName").value.trim();
+  const submitBtn = document.getElementById("authSubmitBtn");
+
+  if (!identifier || !password || (authMode === "register" && !name)) {
+    showAuthMessage("Please fill in all required fields.", "error");
+    return;
+  }
+  if (authMode === "register" && password.length < 6) {
+    showAuthMessage("Password must be at least 6 characters.", "error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = authMode === "register" ? "Creating account..." : "Logging in...";
+  showAuthMessage("", "");
+
+  try {
+    const endpoint = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+    const body = authMode === "register" ? { name, identifier, password, role } : { identifier, password, role };
+    const data = await apiFetch(endpoint, { method: "POST", body: JSON.stringify(body) });
+
+    localStorage.setItem("f2h_token", data.token);
+    localStorage.setItem("f2h_user", JSON.stringify(data.user));
+    updateAuthButton();
+    await loadCart();
+    document.getElementById("authForm").reset();
+    closeModal("loginModal");
+    showToast(authMode === "register" ? "Account created & logged in!" : "Welcome back, " + data.user.name + "!");
+  } catch (err) {
+    const msg = err.message === "Invalid login credentials." && authMode === "login"
+      ? "Invalid email/mobile or password. If you are new here, switch to the Sign Up tab first."
+      : err.message;
+    showAuthMessage(msg, "error");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = authMode === "register" ? "Create Account" : "Login";
+  }
+}
+
+document.getElementById("authForm").addEventListener("submit", submitAuth);
+
+document.getElementById("farmerForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const submitBtn = this.querySelector('button[type="submit"]');
+  const form = new FormData(this);
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+  try {
+    const data = await apiFetch("/api/farmers/register", {
+      method: "POST",
+      body: JSON.stringify({
+        name: form.get("name"),
+        phone: form.get("phone"),
+        email: form.get("email"),
+        location: form.get("location"),
+        products: form.get("products"),
+      }),
+    });
+    showToast(data.message || "Registration saved!");
+    this.reset();
+    closeModal("farmerModal");
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Registration";
+  }
+});
+
+document.getElementById("checkoutForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const submitBtn = this.querySelector('button[type="submit"]');
+  const form = new FormData(this);
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Placing Order...";
+  try {
+    const order = await apiFetch("/api/orders", {
+      method: "POST",
+      body: JSON.stringify({
+        name: form.get("name"),
+        phone: form.get("phone"),
+        address: form.get("address"),
+        paymentMethod: form.get("payment"),
+      }),
+    });
+    alert(
+      "Order placed successfully!\nOrder ID: " + order.orderNumber +
+      "\nCustomer: " + order.customerName +
+      "\nPayment: " + order.paymentMethod +
+      "\nTotal: ₹" + order.totalAmount
+    );
+    this.reset();
+    closeModal("checkoutModal");
+    await loadCart();
+    showToast("Thank you for shopping with FARM2HOME!");
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Place Order";
+  }
+});
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", e => {
+    if (e.target === modal) modal.classList.remove("show");
+  });
+});
+
+updateAuthButton();
+renderProducts();
+loadFarmers();
+loadCart();
+</script>
+
+</body>
+</html>
