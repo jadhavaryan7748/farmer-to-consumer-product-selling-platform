@@ -28,6 +28,10 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
+app.get(["/favicon.ico", "/favicon.png"], (req, res) => {
+  res.status(204).end();
+});
+
 // ---------- Helpers ----------
 
 function signToken(user) {
@@ -110,13 +114,38 @@ async function formatCart(cart) {
 
 // ---------- Health ----------
 
-app.get("/api/health", (req, res) => {
+app.get("/api/health", async (req, res) => {
   const stateMap = { 0: "disconnected", 1: "connected", 2: "connecting", 3: "disconnecting" };
-  res.json({
-    status: "ok",
+  let error = null;
+
+  if (mongoose.connection.readyState !== 1 && process.env.MONGODB_URI) {
+    try {
+      await connectDB();
+    } catch (err) {
+      error = err.message;
+    }
+  } else if (!process.env.MONGODB_URI) {
+    error = "MONGODB_URI environment variable is not set.";
+  }
+
+  res.status(error ? 503 : 200).json({
+    status: error ? "degraded" : "ok",
     database: stateMap[mongoose.connection.readyState] || "unknown",
+    hasMongoUri: Boolean(process.env.MONGODB_URI),
+    ...(error ? { error } : {}),
     timestamp: new Date().toISOString(),
   });
+});
+
+// Ensure MongoDB Atlas is connected before handling any data API route (essential on Vercel serverless)
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("Database connection error:", err.message);
+    res.status(503).json({ error: "Database unavailable. Check MONGODB_URI and Atlas Network Access." });
+  }
 });
 
 // ---------- Categories ----------
@@ -557,7 +586,13 @@ app.use((err, req, res, next) => {
 // ---------- Start Server ----------
 
 async function start() {
-  await connectDB();
+  try {
+    await connectDB();
+  } catch (err) {
+    console.error("Failed to start server:", err.message);
+    process.exit(1);
+  }
+
   const server = app.listen(PORT, () => {
     console.log(`FARM2HOME running at http://localhost:${PORT}`);
     console.log(`API health check: http://localhost:${PORT}/api/health`);
@@ -575,7 +610,9 @@ async function start() {
   process.on("SIGTERM", shutdown);
 }
 
-start().catch((err) => {
-  console.error("Failed to start server:", err.message);
-  process.exit(1);
-});
+// Run listen() locally; export Express app for Vercel serverless functions
+if (require.main === module && !process.env.VERCEL) {
+  start();
+}
+
+module.exports = app;

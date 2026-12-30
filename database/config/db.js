@@ -1,37 +1,54 @@
 const mongoose = require("mongoose");
 
+// Cache connection across warm serverless invocations (e.g., Vercel)
+const globalCache = globalThis.__farm2homeMongoose || { conn: null, promise: null };
+globalThis.__farm2homeMongoose = globalCache;
+
 /**
  * Connects to MongoDB Atlas using the MONGODB_URI environment variable.
- * Compatible with Mongoose 7/8/9 (no deprecated parser/topology options).
+ * Safe for both local Node servers and serverless environments (never calls process.exit).
  */
 async function connectDB() {
-  const uri = process.env.MONGODB_URI;
+  if (globalCache.conn && mongoose.connection.readyState === 1) {
+    return globalCache.conn;
+  }
 
+  const uri = process.env.MONGODB_URI;
   if (!uri) {
     throw new Error(
-      "MONGODB_URI is not set. Add your MongoDB Atlas connection string to database/.env (or root .env)."
+      "MONGODB_URI is not set. Add it to database/.env locally or to Vercel Project Settings -> Environment Variables."
     );
   }
 
-  try {
-    const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000,
-      maxPoolSize: 10,
-    });
-
-    console.log(
-      `MongoDB Atlas connected: host=${conn.connection.host}, db=${conn.connection.name}`
-    );
-    return conn;
-  } catch (error) {
-    console.error("MongoDB Atlas connection failed:", error.message);
-    process.exit(1);
+  if (!globalCache.promise) {
+    globalCache.promise = mongoose
+      .connect(uri, {
+        serverSelectionTimeoutMS: 5000,
+        maxPoolSize: 10,
+      })
+      .then((conn) => {
+        console.log(
+          `MongoDB Atlas connected: host=${conn.connection.host}, db=${conn.connection.name}`
+        );
+        return conn;
+      })
+      .catch((error) => {
+        globalCache.promise = null;
+        throw error;
+      });
   }
+
+  globalCache.conn = await globalCache.promise;
+  return globalCache.conn;
 }
 
 async function disconnectDB() {
-  await mongoose.connection.close();
-  console.log("MongoDB Atlas connection closed.");
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.connection.close();
+    globalCache.conn = null;
+    globalCache.promise = null;
+    console.log("MongoDB Atlas connection closed.");
+  }
 }
 
 module.exports = { connectDB, disconnectDB };
